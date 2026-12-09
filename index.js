@@ -43,7 +43,7 @@ app.post('/api/shorturl', function (req, res) {
     }
 
     const existing = urlDatabase.find(
-      item => item.original_url === parsedUrl.href
+      item => item.original_url === submittedUrl
     );
 
     if (existing) {
@@ -51,7 +51,7 @@ app.post('/api/shorturl', function (req, res) {
     }
 
     const record = {
-      original_url: parsedUrl.href,
+      original_url: submittedUrl,
       short_url: nextId++
     };
 
